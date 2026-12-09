@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lillian Huang VLD Website (Copy)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&display=swap">
+<style>
+:root{
+  --paper:#EDF0F1; --panel:#FFFFFF; --ink:#1B1F24; --muted:#59626B; --line:#D3D9DD;
+  --slate:#2D333B; --marker:#F0BF2B; --marker-soft:#FBF0CC; --teal:#17756C; --teal-soft:#D9EEEA;
+  --side:16rem; --gap:clamp(1.25rem,4vw,3.5rem);
+  --f-d:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --f-b:"Literata",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:1.5rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--f-b); font-size:1.0625rem; line-height:1.75}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,blockquote{margin:0}
+ol,ul{padding:0; list-style:none}
+a{color:var(--teal); text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--marker); outline-offset:2px; box-shadow:0 0 0 5px var(--slate); border-radius:3px}
+button{font:inherit; color:inherit}
+
+/* sidebar */
+.side{position:fixed; inset:0 auto 0 0; width:var(--side); background:var(--panel); border-right:1px solid var(--line); padding:2rem 1.25rem; display:flex; flex-direction:column; gap:2rem; overflow-y:auto; z-index:5}
+.brand{font-family:var(--f-d); font-weight:800; font-size:1.45rem; line-height:1.1; letter-spacing:-.02em; color:var(--ink); text-decoration:none; padding-inline:.75rem}
+.side ul{display:grid; gap:.15rem}
+.side li a{display:flex; align-items:center; gap:.6rem; font-family:var(--f-d); font-weight:500; font-size:.98rem; line-height:1.3; color:var(--muted); text-decoration:none; padding:.45rem .75rem; border-left:4px solid transparent}
+.side li a:hover{color:var(--ink); background:var(--paper)}
+.side li a[aria-current="true"]{color:var(--ink); font-weight:700; border-left-color:var(--marker); background:var(--paper)}
+.dot{width:.65rem; height:.65rem; border-radius:50%; flex:none}
+.dot.c1{background:var(--marker); box-shadow:0 0 0 2px var(--slate)}
+.dot.c2{background:var(--teal)}
+main{margin-left:var(--side)}
+
+/* hero diptych */
+.duo{position:relative; display:grid; grid-template-columns:1fr 1fr; min-height:min(36rem,80vh)}
+.duo-h{display:contents}
+.duo-p{position:relative; display:flex; align-items:flex-end; padding:clamp(1.5rem,3.5vw,3rem) clamp(1.5rem,3.5vw,3rem) clamp(2.5rem,5vw,4rem); font-family:var(--f-d); font-weight:800; font-size:clamp(2.3rem,4.6vw,4.3rem); line-height:.95; letter-spacing:-.035em; color:#fff; overflow:hidden}
+.duo-p.p1{background:var(--slate)}
+.duo-p.p1::after{content:""; position:absolute; inset:auto 0 0 0; height:1rem; background:repeating-linear-gradient(-45deg,var(--marker) 0 1rem,var(--slate) 1rem 2rem)}
+.duo-p.p2{background:var(--teal); background-image:radial-gradient(circle at 82% 22%,rgba(255,255,255,.16) 0 7rem,transparent 7.06rem),radial-gradient(circle at 64% 38%,rgba(255,255,255,.11) 0 5.5rem,transparent 5.56rem)}
+.and{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:grid; place-items:center; width:4.75rem; height:4.75rem; border-radius:50%; background:var(--marker); color:var(--slate); font-family:var(--f-d); font-weight:700; font-size:1.25rem; letter-spacing:-.01em; box-shadow:0 0 0 6px var(--paper); z-index:2}
+.intro{padding:clamp(2.5rem,5vw,4rem) var(--gap) 1rem}
+.intro-in{max-width:46rem; margin-left:0}
+.lede{font-size:clamp(1.2rem,2vw,1.45rem); line-height:1.55}
+.facts{margin-top:1.5rem; font-family:var(--f-d); font-size:.95rem; color:var(--muted)}
+.facts b{color:var(--ink); font-weight:600}
+
+/* sections */
+.sec{padding:clamp(3rem,7vw,5.5rem) var(--gap)}
+.in{max-width:62rem}
+.sec-h{display:grid; gap:.8rem; margin-bottom:2.25rem; max-width:44rem}
+.tag{display:inline-flex; align-items:center; gap:.55rem; justify-self:start; font-family:var(--f-d); font-weight:600; font-size:.92rem; color:var(--muted)}
+.tag::before{content:""; width:.7rem; height:.7rem; background:var(--ink)}
+.tag.c1::before{background:var(--marker); box-shadow:0 0 0 2px var(--slate)}
+.tag.c2::before{background:var(--teal)}
+h2{font-family:var(--f-d); font-weight:700; font-size:clamp(1.9rem,3.6vw,2.9rem); line-height:1.05; letter-spacing:-.025em; text-wrap:balance}
+.sec-h p{color:var(--muted)}
+.sub-h{font-family:var(--f-d); font-weight:700; font-size:1.6rem; letter-spacing:-.02em; margin:3.5rem 0 1.25rem}
+
+/* about */
+.about-lead{font-size:clamp(1.35rem,2.4vw,1.75rem); line-height:1.45; font-weight:500; max-width:40rem}
+.about-body{display:grid; gap:1.1rem; max-width:40rem; margin-top:1.75rem; color:var(--ink)}
+
+/* course cards */
+.courses{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.5rem; align-items:start}
+.course{background:var(--panel); border:1px solid var(--line); border-radius:10px; overflow:hidden; scroll-margin-top:1.5rem}
+.course-h{display:grid; gap:.7rem; padding:1.5rem 1.5rem 1.4rem; color:#fff}
+.course.c1 .course-h{background:var(--slate)}
+.course.c2 .course-h{background:var(--teal)}
+.course-h h2{font-size:clamp(1.7rem,2.6vw,2.2rem); color:#fff}
+.pill{justify-self:start; font-family:var(--f-d); font-weight:700; font-size:.85rem; padding:.2rem .7rem; border-radius:99px}
+.c1 .pill{background:var(--marker); color:var(--slate)}
+.c2 .pill{background:#fff; color:var(--teal)}
+.course-b{padding:1.5rem; display:grid; gap:1.75rem}
+.ideas{display:grid; gap:1.1rem}
+.ideas dt{font-family:var(--f-d); font-weight:700; font-size:1rem; letter-spacing:-.01em}
+.ideas dd{font-size:.95rem; line-height:1.65; color:#343b42}
+.topics{display:grid; gap:.35rem; counter-reset:t; border-top:1px solid var(--line); padding-top:1.5rem}
+.topics li{display:grid; grid-template-columns:1.6rem minmax(0,1fr); gap:.5rem; align-items:baseline; font-family:var(--f-d); font-weight:600; font-size:.97rem; line-height:1.35; padding:.3rem 0}
+.topics li::before{counter-increment:t; content:counter(t); font-weight:500; font-size:.82rem; color:var(--muted)}
+.topics small{display:block; font-family:var(--f-b); font-weight:400; font-size:.85rem; color:var(--muted); line-height:1.45; margin-top:.1rem}
+
+/* progress */
+.stats{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; margin-bottom:3rem}
+.stat{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:1.25rem 1.3rem; display:grid; gap:.4rem; align-content:start}
+.stat b{font-family:var(--f-d); font-weight:800; font-size:clamp(2.4rem,4vw,3.4rem); line-height:1; letter-spacing:-.04em}
+.stat span{font-size:.9rem; line-height:1.45; color:var(--muted)}
+.phases{position:relative; display:grid; gap:2.25rem; margin-left:.55rem; padding-left:2rem; border-left:2px solid var(--line)}
+.phase{position:relative; display:grid; gap:.55rem; max-width:44rem}
+.phase::before{content:""; position:absolute; left:calc(-2rem - 8px); top:.35rem; width:14px; height:14px; border-radius:50%; background:var(--marker); box-shadow:0 0 0 3px var(--slate)}
+.phase.c2::before{background:var(--teal); box-shadow:0 0 0 3px var(--paper)}
+.phase .when{font-family:var(--f-d); font-weight:600; font-size:.92rem; color:var(--muted)}
+.phase h3{font-family:var(--f-d); font-weight:700; font-size:1.6rem; letter-spacing:-.02em; line-height:1.1}
+.phase blockquote{font-style:italic; font-size:1.2rem; line-height:1.5}
+.phase cite{font-style:normal; font-family:var(--f-d); font-size:.88rem}
+.phase p{color:var(--muted); font-size:.97rem}
+.shift{width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--line); font-size:.95rem; line-height:1.6}
+.shift th,.shift td{text-align:left; vertical-align:top; padding:1rem 1.1rem; border-bottom:1px solid var(--line)}
+.shift thead th{font-family:var(--f-d); font-weight:700; font-size:.95rem; background:var(--paper)}
+.shift tbody th{font-family:var(--f-d); font-weight:700; font-size:1.05rem; width:10rem}
+.shift td a{font-family:var(--f-d); font-size:.85rem; white-space:nowrap}
+
+/* journal */
+.toc{display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:2.5rem}
+.toc a{display:flex; align-items:center; gap:.55rem; text-decoration:none; color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:99px; padding:.35rem .9rem .35rem .75rem; font-family:var(--f-d); font-size:.88rem; line-height:1.3}
+.toc a:hover{border-color:var(--ink)}
+.toc b{font-weight:700}
+.toc span.u{color:var(--muted)}
+.entry{background:var(--panel); border:1px solid var(--line); border-left-width:8px; border-radius:10px; margin-bottom:1.5rem; scroll-margin-top:1.5rem}
+.entry.c1{border-left-color:var(--marker)}
+.entry.c2{border-left-color:var(--teal)}
+.entry-h{display:flex; flex-wrap:wrap; align-items:baseline; gap:.5rem 1.5rem; padding:1.25rem 1.5rem; border-bottom:1px solid var(--line)}
+.entry-h .date{font-family:var(--f-d); font-weight:800; font-size:2.3rem; line-height:1; letter-spacing:-.03em}
+.entry-h .wk{font-family:var(--f-d); font-weight:700; font-size:1.05rem}
+.entry-h .full{font-family:var(--f-d); font-size:.88rem; color:var(--muted)}
+.entry-h .unit{font-family:var(--f-d); font-weight:600; font-size:.88rem; padding:.2rem .7rem; border-radius:99px}
+.c1 .unit{background:var(--marker-soft)}
+.c2 .unit{background:var(--teal-soft)}
+.entry-h .grow{flex:1}
+.focus{display:inline-flex; align-items:center; gap:.6rem; font-family:var(--f-d); font-weight:600; font-size:.88rem; color:var(--ink); background:var(--paper); border-radius:99px; padding:.3rem .8rem}
+.dots{display:inline-flex; gap:3px}
+.dots i{width:1.1rem; height:.5rem; border-radius:2px; background:var(--line)}
+.dots i.on{background:var(--ink)}
+.c1 .dots i.on{background:var(--slate); box-shadow:inset 0 -3px 0 var(--marker)}
+.c2 .dots i.on{background:var(--teal)}
+.entry-b{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.5rem 2.25rem; padding:1.5rem}
+.entry-b .link{grid-column:1/-1; font-family:var(--f-d); font-size:.95rem; background:var(--teal-soft); border-radius:6px; padding:.7rem 1rem}
+.qa h4{font-family:var(--f-d); font-weight:700; font-size:.98rem; line-height:1.35; margin-bottom:.4rem}
+.qa p{font-size:.98rem; line-height:1.7}
+
+/* evidence */
+.seg{display:inline-flex; flex-wrap:wrap; gap:.3rem; padding:.3rem; background:var(--panel); border:1px solid var(--line); border-radius:99px; margin-bottom:1.75rem}
+.seg button{border:0; background:transparent; padding:.4rem 1rem; border-radius:99px; font-family:var(--f-d); font-weight:600; font-size:.9rem; cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--slate); color:#fff}
+.gallery{columns:3 15rem; column-gap:1.25rem}
+.fig{break-inside:avoid; margin-bottom:1.5rem}
+.ev-img{all:unset; display:block; width:100%; background:#000; border-radius:6px; overflow:hidden; box-shadow:0 0 0 1px var(--line)}
+.ev-img[data-src]{cursor:zoom-in}
+.ev-img img{display:block; width:100%; height:auto}
+.fig figcaption{display:grid; gap:.1rem; padding-top:.6rem}
+.fig .no{font-family:var(--f-d); font-weight:700; font-size:.82rem; color:var(--teal)}
+.fig .t{font-family:var(--f-d); font-weight:700; font-size:1rem; line-height:1.3}
+.fig .m{font-size:.85rem; line-height:1.5; color:var(--muted)}
+
+/* notes */
+.ni-intro{max-width:44rem; color:var(--muted); margin-bottom:2rem}
+.nb-group{margin-bottom:2.5rem}
+.nb-group>h4{display:flex; align-items:center; gap:.7rem; flex-wrap:wrap; font-family:var(--f-d); font-weight:700; font-size:1.3rem; letter-spacing:-.015em; padding-bottom:.7rem; border-bottom:2px solid var(--ink); margin-bottom:1.5rem}
+.nb-group>h4 .n{font-weight:500; font-size:.9rem; color:var(--muted)}
+.nb-topic{margin-bottom:1.75rem}
+.nb-topic h5{margin:0 0 .75rem; display:flex; gap:.7rem; align-items:baseline; font-family:var(--f-d); font-weight:600; font-size:1.02rem; line-height:1.3}
+.nb-topic h5 span{font-weight:500; font-size:.85rem; color:var(--muted)}
+.thumbs{display:grid; grid-template-columns:repeat(auto-fill,minmax(7.5rem,1fr)); gap:.75rem}
+.thumbs .ev-img{background:#fff; box-shadow:0 0 0 1px var(--line); transition:transform .15s}
+.thumbs .ev-img:hover{transform:translateY(-3px)}
+@media (prefers-reduced-motion:reduce){.thumbs .ev-img{transition:none}}
+
+/* sources */
+.src{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gap)}
+.src h3{font-family:var(--f-d); font-weight:700; font-size:1.4rem; letter-spacing:-.015em; margin-bottom:1rem}
+.src ol{display:grid; gap:.8rem; padding-left:1.3rem; list-style:decimal; font-size:.97rem}
+.ack{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:1.5rem; display:grid; gap:.8rem; align-content:start; font-size:.97rem}
+.ack h3{margin-bottom:.2rem}
+
+footer{padding:2rem var(--gap) 3rem; border-top:1px solid var(--line); font-family:var(--f-d); font-size:.9rem; color:var(--muted)}
+footer div{max-width:62rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5rem 2rem}
+
+/* lightbox */
+dialog{border:0; padding:0; background:transparent; max-width:min(94vw,72rem); max-height:94vh; overflow:visible}
+dialog::backdrop{background:rgba(20,24,28,.88)}
+dialog figure{display:grid; gap:.75rem; justify-items:center}
+dialog img{max-height:78vh; width:auto; max-width:100%; display:block; background:#fff; border-radius:4px}
+dialog figcaption{color:#fff; font-family:var(--f-d); font-size:.95rem; text-align:center}
+.lb-bar{display:flex; gap:.5rem; justify-content:center}
+.lb-bar button{font-family:var(--f-d); font-weight:600; font-size:.9rem; padding:.5rem 1.1rem; border:0; border-radius:99px; background:#fff; color:var(--slate); cursor:pointer}
+.lb-bar button:disabled{opacity:.4; cursor:default}
+
+@media (max-width:900px){
+  main{margin-left:0}
+  .side{position:sticky; top:0; inset:auto; width:auto; flex-direction:row; align-items:center; gap:1rem; padding:.6rem 1rem; border-right:0; border-bottom:1px solid var(--line); overflow-x:auto; overflow-y:hidden}
+  .brand{padding-inline:0; white-space:nowrap; font-size:1.15rem}
+  .side ul{display:flex; gap:.25rem}
+  .side li a{white-space:nowrap; border-left:0; border-bottom:3px solid transparent; padding:.4rem .6rem}
+  .side li a[aria-current="true"]{border-left-color:transparent; border-bottom-color:var(--marker)}
+  html{scroll-padding-top:4rem}
+  .course,.entry{scroll-margin-top:4rem}
+  .duo{grid-template-columns:1fr; min-height:0}
+  .duo-p{min-height:14rem}
+  .and{left:auto; right:1.5rem; transform:translateY(-50%)}
+  .courses,.src{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .entry-b{grid-template-columns:minmax(0,1fr)}
+  .shift thead{display:none}
+  .shift,.shift tbody,.shift tr,.shift th,.shift td{display:block; width:auto}
+  .shift tr{border-bottom:1px solid var(--line); padding:.5rem 0}
+  .shift th,.shift td{border:0; padding:.3rem 1rem}
+  .shift td:nth-of-type(1)::before{content:"Where I started: "; font-weight:700; font-family:var(--f-d)}
+  .shift td:nth-of-type(2)::before{content:"Where I am now: "; font-weight:700; font-family:var(--f-d)}
+}
+</style>
+</head>
+<body>
+<aside class="side"><a class="brand" href="#top">Lillian Huang · Psychology</a><nav aria-label="Site sections"><ul><li><a href="#about">About me</a></li><li><a href="#course-1"><span class="dot c1"></span>Course 1</a></li><li><a href="#course-2"><span class="dot c2"></span>Course 2</a></li><li><a href="#progress">Progress</a></li><li><a href="#journal">Journal</a></li><li><a href="#evidence">Evidence</a></li><li><a href="#notes">Full notes</a></li><li><a href="#sources">Sources</a></li></ul></nav></aside>
+<main id="top">
+<header>
+<div class="duo"><h1 class="duo-h"><span class="duo-p p1">Criminal Psychology</span><span class="and">and</span><span class="duo-p p2">Social Psychology</span></h1></div>
+<div class="intro"><div class="intro-in"><p class="lede">This site is my exploration of both criminal psychology and social psychology. Here, you can find some basic information and concepts for these 2 psychological fields.</p><p class="facts">Last updated <b>2026/11/30</b></p></div></div>
+</header>
+<section class="sec" id="about"><div class="in">
+<div class="sec-h"><span class="tag">About me</span><h2>Why I choose to study psychology?</h2></div>
+<p class="about-lead">Psychology has been my field of interest since 8th grade. In the VLD session, I got the opportunity to explore my specific interests. I started with criminal psychology. Later, I found that my interest isn't in this field, so I shifted to social psychology, exploring identity and consciousness.</p>
+<div class="about-body"><p>Body paragraph placeholder.</p><p>Body paragraph placeholder.</p><p>Body paragraph placeholder.</p></div>
+</div></section>
+<section class="sec" style="padding-top:0"><div class="in"><div class="courses"><article class="course c1" id="course-1">
+<div class="course-h"><span class="pill">Course 1</span><h2>Criminal Psychology</h2></div>
+<div class="course-b"><dl class="ideas"><div><dt>Profiling</dt><dd>Profiles start from the details of a crime: what happened and where, information about the victim, and demographics such as age, gender and ethnicity. Criminal Investigative Analysis, developed at the FBI academy, is the most common method.</dd></div><div><dt>Offender types</dt><dd>Offenders are described as organized or disorganized, or somewhere in between, for example when they use a new method or are surprised by a victim stronger than expected.</dd></div><div><dt>1990 study</dt><dd>Profilers, detectives, psychologists and police ranked five suspects in solved cases. Profilers gave richer profiles and more accurate predictions, mostly for sexual offenses and not for homicide.</dd></div><div><dt>Investigative psychology</dt><dd>Describes an offender through his actions at the crime scene and focuses on characteristics, not motives. A 1999 analysis of 82 homicides found three themes: instrumental opportunistic, instrumental cognitive and expressive impulsive.</dd></div><div><dt>Geographic profiling</dt><dd>Estimates where an offender’s home or work site is likely to be, using the least effort principle and distance decay. Offenders are either marauders or commuters.</dd></div><div><dt>Eyewitness memory</dt><dd>Common-sense beliefs about eyewitness memory do not hold up. Memory errors such as the wrong time-slice error and narrative construction can affect anyone, however intelligent or experienced.</dd></div></dl><ol class="topics" aria-label="Course 1 topics"><li><span>Criminal profiling methods<small>Crime details, Criminal Investigative Analysis, organized vs. disorganized</small></span></li><li><span>Profilers vs. non-profilers<small>A 1990 study of five-suspect rankings</small></span></li><li><span>Investigative psychology<small>Crime scene actions and three crime scene themes</small></span></li><li><span>Geographic profiling<small>Least effort principle, distance decay, commuters and marauders</small></span></li><li><span>Eyewitness memory<small>How reliable it is and why it fails</small></span></li><li><span>Wrong time-slice and narrative construction<small>Two explanations for false memories</small></span></li></ol></div>
+</article><article class="course c2" id="course-2">
+<div class="course-h"><span class="pill">Course 2</span><h2>Social Psychology</h2></div>
+<div class="course-b"><dl class="ideas"><div><dt>Self concept</dt><dd>How someone thinks about, perceives and evaluates themselves. It includes the existential self (separate and constant, with self-image, self-esteem and the ideal self from Carl Rogers) and the categorical self (age, gender, skills).</dd></div><div><dt>Social identity</dt><dd>Social Identity Theory describes how people define part of themselves through the social groups they belong to. We categorize, identify with a group, conform to its norms and compare our group with others to maintain self-esteem.</dd></div><div><dt>Self-esteem and self-efficacy</dt><dd>Self-esteem is the respect one has for oneself. Self-efficacy is the belief in one’s capability to succeed in a situation. A person can have low self-esteem but high self-efficacy, and the reverse.</dd></div><div><dt>Locus of control</dt><dd>How much people believe they control events in their lives. An internal locus means believing you can influence outcomes. An external locus attributes events to outside factors.</dd></div><div><dt>Development theories</dt><dd>Freud (psychosexual) and Erikson (psychosocial) explain personality development. Vygotsky (sociocultural) and Kohlberg (moral reasoning) explain cognition.</dd></div></dl><ol class="topics" aria-label="Course 2 topics"><li><span>Self concept<small>Existential self and categorical self</small></span></li><li><span>Social identity and social comparison<small>Social Identity Theory, categorizing and competing groups</small></span></li><li><span>Self-esteem<small>Respect one has for oneself</small></span></li><li><span>Self-efficacy<small>Belief in one’s ability to succeed, and its four sources</small></span></li><li><span>Locus of control<small>Internal vs. external</small></span></li><li><span>Freud<small>Psychosexual theory, five stages</small></span></li><li><span>Erikson<small>Psychosocial theory, eight stages</small></span></li><li><span>Vygotsky<small>Sociocultural cognitive development</small></span></li><li><span>Kohlberg<small>Three levels of moral development</small></span></li></ol></div>
+</article></div></div></section>
+<section class="sec" id="progress"><div class="in">
+<div class="sec-h"><span class="tag">Progress</span><h2>How my learning changed</h2><p>Counts and quotes come from the journal entries and notes on this site. Click a week to read the full entry.</p></div>
+<div class="stats"><div class="stat"><b>9</b><span>journal entries, Sep 7 – Nov 23</span></div><div class="stat"><b>2</b><span>fields explored: criminal and social psychology</span></div><div class="stat"><b>18</b><span>pages of notes</span></div><div class="stat"><b>4/4</b><span>focus rating in every entry</span></div></div>
+<ol class="phases"><li class="phase c1"><span class="when">September · Weeks 2–4</span><h3>Starting from zero</h3><blockquote>“I am extremely unfamiliar with the topic.”</blockquote><cite><a href="#w2">Week 2 · Sep 7</a></cite><p>I began criminal psychology with profiling methods and learned to take notes while watching the videos.</p></li><li class="phase c1"><span class="when">October – early November · Weeks 6–10</span><h3>Going deeper</h3><blockquote>“I went back to review my notes and watched the parts I already watched again.”</blockquote><cite><a href="#w6">Week 6 · Oct 5</a></cite><p>I moved on to geographic profiling, eyewitness testimony, and how memory and recall work.</p></li><li class="phase c2"><span class="when">November · Weeks 12–13</span><h3>Finding my field</h3><blockquote>“I switched to Khan Academy to learn more about self concept, self identity, and social identity.”</blockquote><cite><a href="#w12">Week 12 · Nov 16</a></cite><p>I shifted to social psychology and studied self-esteem, self-efficacy, and the theories of four main figures in psychology.</p></li></ol>
+<h3 class="sub-h">What changed in how I study</h3>
+<table class="shift"><thead><tr><th scope="col">Habit</th><th scope="col">Where I started</th><th scope="col">Where I am now</th></tr></thead><tbody><tr><th scope="row">Notes</th><td>I did not take notes in my first sessions and could not remember the lessons. <a href="#w3">Week 3</a></td><td>I take notes on the main ideas of every video, and this site holds 18 pages of them.</td></tr><tr><th scope="row">Pace</th><td>The videos moved fast, so I kept stopping to read the transcript. <a href="#w3">Week 3</a></td><td>I plan to slow the videos down so I don’t get lost. <a href="#w13">Week 13</a></td></tr><tr><th scope="row">Evidence</th><td>I planned to start screenshotting quizzes and notes for this website. <a href="#w4">Week 4</a></td><td>I screenshot graphs that support the lecturer’s examples, and the Evidence section shows 11 of them. <a href="#w10">Week 10</a></td></tr><tr><th scope="row">Choosing a topic</th><td>I started with criminal psychology without any background. <a href="#w2">Week 2</a></td><td>I tested my interest, then chose social psychology and its questions about identity. <a href="#w12">Week 12</a></td></tr></tbody></table>
+</div></section>
+<section class="sec" id="journal"><div class="in">
+<div class="sec-h"><span class="tag">Journal</span><h2>Weekly reflections</h2><p>Newest first. Each entry answers four questions about that week’s session.</p></div>
+<nav class="toc" aria-label="Jump to an entry"><a href="#w13"><span class="dot c2"></span><b>Nov 23</b><span class="u">MCAT: Self identity</span></a><a href="#w12"><span class="dot c2"></span><b>Nov 16</b><span class="u">MCAT: Self identity</span></a><a href="#w10"><span class="dot c1"></span><b>Nov 2</b><span class="u">The Psychology of Criminal Justice</span></a><a href="#w8"><span class="dot c1"></span><b>Oct 19</b><span class="u">The Psychology of Criminal Justice</span></a><a href="#w7"><span class="dot c1"></span><b>Oct 12</b><span class="u">The Psychology of Criminal Justice</span></a><a href="#w6"><span class="dot c1"></span><b>Oct 5</b><span class="u">The Psychology of Criminal Justice</span></a><a href="#w4"><span class="dot c1"></span><b>Sep 21</b><span class="u">The Psychology of Criminal Justice</span></a><a href="#w3"><span class="dot c1"></span><b>Sep 14</b><span class="u">The Psychology of Criminal Justice</span></a><a href="#w2"><span class="dot c1"></span><b>Sep 7</b><span class="u">The Psychology of Criminal Justice</span></a></nav><article class="entry c2" id="w13">
+<header class="entry-h"><time class="date" datetime="2026-11-23">Nov 23</time><span class="wk">Week 13</span><span class="full">Monday, November 23, 2026</span><span class="unit">MCAT: Self identity</span><span class="grow"></span><span class="focus" aria-label="Focus 4 of 4">Focus <span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span> 4/4</span></header>
+<div class="entry-b"><p class="link"><b>Course link:</b> <a href="https://www.khanacademy.org/test-prep/mcat/individuals-and-society/self-identity/v/self-concept-self-identity-social-identity" target="_blank" rel="noopener">Khan Academy: Self concept, self identity, social identity</a></p><div class="qa"><h4>What did I work on today?</h4><p>I finished 3 videos. The first one is on self concept, self identity and social identity. The second one is on self-esteem, self-efficacy, and locus of control. The third one is on 4 main figures in psychology and their theories. Each of them is about 7 minutes long and I took notes of the main ideas.</p></div><div class="qa"><h4>What was challenging, and how did I handle it?</h4><p>It was challenging to keep up with the pace. There are some new terms that I have to search to understand. The video is also going at a fast pace so I need to pause a few times to organize my thoughts and take some notes.</p></div><div class="qa"><h4>How focused was I today? (1–4)</h4><p>4</p></div><div class="qa"><h4>What will I do differently or keep doing next session?</h4><p>I will slow the videos down next time so I will not be lost and I will keep taking notes to keep track of my progress.</p></div></div></article><article class="entry c2" id="w12">
+<header class="entry-h"><time class="date" datetime="2026-11-16">Nov 16</time><span class="wk">Week 12</span><span class="full">Monday, November 16, 2026</span><span class="unit">MCAT: Self identity</span><span class="grow"></span><span class="focus" aria-label="Focus 4 of 4">Focus <span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span> 4/4</span></header>
+<div class="entry-b"><p class="link"><b>Course link:</b> <a href="https://www.khanacademy.org/test-prep/mcat/individuals-and-society/self-identity/v/self-concept-self-identity-social-identity" target="_blank" rel="noopener">Khan Academy: Self concept, self identity, social identity</a></p><div class="qa"><h4>What did I work on today?</h4><p>The previous website I used to learn the psychology of criminal justice kicked me out because my free trial ended. I spent the first 20 minutes of this class finding another course related to psychology. After the first few lessons with psychology of criminal justice, I don’t think I’m that interested in this topic, so I switched to Khan Academy to learn more about self concept, self identity, and social identity.</p></div><div class="qa"><h4>What was challenging, and how did I handle it?</h4><p>It was challenging to look for a new course that I am interested in. There are many categories and topics in psychology, so I spent some time trying to choose one that I am interested in and capable of learning about.</p></div><div class="qa"><h4>How focused was I today? (1–4)</h4><p>4</p></div><div class="qa"><h4>What will I do differently or keep doing next session?</h4><p>Just as with the previous course, I will keep taking notes on this new topic and keep track of my progress.</p></div></div></article><article class="entry c1" id="w10">
+<header class="entry-h"><time class="date" datetime="2026-11-02">Nov 2</time><span class="wk">Week 10</span><span class="full">Monday, November 2, 2026</span><span class="unit">The Psychology of Criminal Justice</span><span class="grow"></span><span class="focus" aria-label="Focus 4 of 4">Focus <span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span> 4/4</span></header>
+<div class="entry-b"><div class="qa"><h4>What did I work on today?</h4><p>I completed another session on the three stages of memory. I learned about the 3 stages of memory: encoding, storage, and retrieval. These 3 concepts also connect to my current psychology class.</p></div><div class="qa"><h4>What was challenging, and how did I handle it?</h4><p>Because most of the information is already taught in my psychology class, there’s no challenge for this session.</p></div><div class="qa"><h4>How focused was I today? (1–4)</h4><p>4</p></div><div class="qa"><h4>What will I do differently or keep doing next session?</h4><p>I will keep taking notes on each main section and the main lesson each video wants to deliver. I will keep taking screenshots of graphs for important data that supports the examples the lecturer gives.</p></div></div></article><article class="entry c1" id="w8">
+<header class="entry-h"><time class="date" datetime="2026-10-19">Oct 19</time><span class="wk">Week 8</span><span class="full">Monday, October 19, 2026</span><span class="unit">The Psychology of Criminal Justice</span><span class="grow"></span><span class="focus" aria-label="Focus 4 of 4">Focus <span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span> 4/4</span></header>
+<div class="entry-b"><div class="qa"><h4>What did I work on today?</h4><p>I completed one interview with the VLD supervisor. I finished the video about understanding how memory and recall work. In this session, I learned about the wrong time-slice error, where people often recall an event from another time when asked about a particular event of a day. To experience the reliability of memory, I completed a test on my memory of the first crime episode; the results will be shown later in the course.</p></div><div class="qa"><h4>What was challenging, and how did I handle it?</h4><p>This section is connected to eyewitness testimony. The concepts and examples are easy to understand so I didn’t encounter challenges here. A challenge that I did encounter was retrieving my memory of the previous video, showing that memory and recall are not reliable.</p></div><div class="qa"><h4>How focused was I today? (1–4)</h4><p>4, I covered 1 section</p></div><div class="qa"><h4>What will I do differently or keep doing next session?</h4><p>I will keep taking notes on each main section and the main lesson each video wants to deliver. I will keep taking screenshots of graphs for important data that supports the examples the lecturer gives.</p></div></div></article><article class="entry c1" id="w7">
+<header class="entry-h"><time class="date" datetime="2026-10-12">Oct 12</time><span class="wk">Week 7</span><span class="full">Monday, October 12, 2026</span><span class="unit">The Psychology of Criminal Justice</span><span class="grow"></span><span class="focus" aria-label="Focus 4 of 4">Focus <span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span> 4/4</span></header>
+<div class="entry-b"><div class="qa"><h4>What did I work on today?</h4><p>I finished all the lessons with episode 1 and started episode 2. I spent some time looking at the crime that occurred in episode 2 and seeing examples of eyewitnesses. Then, I finished the section about whether eyewitness testimony is reliable or not.</p></div><div class="qa"><h4>What was challenging, and how did I handle it?</h4><p>This section about eyewitness testimony was not as challenging as investigating techniques. This section was smooth.</p></div><div class="qa"><h4>How focused was I today? (1–4)</h4><p>4, I covered 1 section</p></div><div class="qa"><h4>What will I do differently or keep doing next session?</h4><p>I will keep taking notes on each main section and the main lesson each video wants to deliver. I will keep taking screenshots of graphs for important data that supports the examples the lecturer gives.</p></div></div></article><article class="entry c1" id="w6">
+<header class="entry-h"><time class="date" datetime="2026-10-05">Oct 5</time><span class="wk">Week 6</span><span class="full">Monday, October 5, 2026</span><span class="unit">The Psychology of Criminal Justice</span><span class="grow"></span><span class="focus" aria-label="Focus 4 of 4">Focus <span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span> 4/4</span></header>
+<div class="entry-b"><div class="qa"><h4>What did I work on today?</h4><p>I finished the previous week’s video about Investigative Psychology and its differences to FBI profiling methods, which I had not finished. I also completed a new lesson about geographical profiling, which teaches how we can use geographic information to identify the offender’s work site or their home.</p></div><div class="qa"><h4>What was challenging, and how did I handle it?</h4><p>It was challenging to catch up with what I left last time as it has been a while. I was not able to connect the information from my previous notes to my current ones. To solve this problem, I went back to review my notes and watched the parts I already watched again.</p></div><div class="qa"><h4>How focused was I today? (1–4)</h4><p>4, I covered 2 sections</p></div><div class="qa"><h4>What will I do differently or keep doing next session?</h4><p>I will keep taking notes to keep track of my progress so that I will not be lost when I cannot remember where I left off last time.</p></div></div></article><article class="entry c1" id="w4">
+<header class="entry-h"><time class="date" datetime="2026-09-21">Sep 21</time><span class="wk">Week 4</span><span class="full">Monday, September 21, 2026</span><span class="unit">The Psychology of Criminal Justice</span><span class="grow"></span><span class="focus" aria-label="Focus 4 of 4">Focus <span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span> 4/4</span></header>
+<div class="entry-b"><div class="qa"><h4>What did I work on today?</h4><p>I finished the video I was not able to finish last week about whether professional profilers are better than non-profilers such as detectives and psychologists. After completing the video, the course gave me a quiz on categorizing each element at the crime scene as organized or disorganized for the classification of the type of offender. Later, I started another lecture about investigative psychology and have not finished it.</p></div><div class="qa"><h4>What was challenging, and how did I handle it?</h4><p>The quiz was quite challenging as there are many elements at the crime scene that I think can be classified as both organized and disorganized. I got a few questions wrong but after reviewing the answers and explanations, I understood the correct answer for each question.</p></div><div class="qa"><h4>How focused was I today? (1–4)</h4><p>4, I covered 2 sections and 1 quiz.</p></div><div class="qa"><h4>What will I do differently or keep doing next session?</h4><p>I will keep taking notes to keep track of my progress and start taking screenshots of the quizzes and my notes for future reference when working on the website.</p></div></div></article><article class="entry c1" id="w3">
+<header class="entry-h"><time class="date" datetime="2026-09-14">Sep 14</time><span class="wk">Week 3</span><span class="full">Monday, September 14, 2026</span><span class="unit">The Psychology of Criminal Justice</span><span class="grow"></span><span class="focus" aria-label="Focus 4 of 4">Focus <span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span> 4/4</span></header>
+<div class="entry-b"><div class="qa"><h4>What did I work on today?</h4><p>I finished the video and took notes about criminal profiling methods. I also went halfway through the video and research about whether professional profilers are better than non-profilers at solving a case.</p></div><div class="qa"><h4>What was challenging, and how did I handle it?</h4><p>One thing that was challenging is that this course is going at a relatively fast pace for someone who has not learned anything about criminal psychology before. I have to stop a few times to look at the transcript to take notes and understand what the video is trying to say.</p></div><div class="qa"><h4>How focused was I today? (1–4)</h4><p>I would say a 4. I almost covered 2 sections of the course for this session.</p></div><div class="qa"><h4>What will I do differently or keep doing next session?</h4><p>I did not take notes for the previous session and therefore I did not remember the lessons from those videos. This time, I started taking notes and actually have an idea of the lessons. I will keep with this pace and continue taking notes for main ideas and examples the video gives to better understand criminal psychology.</p></div></div></article><article class="entry c1" id="w2">
+<header class="entry-h"><time class="date" datetime="2026-09-07">Sep 7</time><span class="wk">Week 2</span><span class="full">Monday, September 7, 2026</span><span class="unit">The Psychology of Criminal Justice</span><span class="grow"></span><span class="focus" aria-label="Focus 4 of 4">Focus <span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span> 4/4</span></header>
+<div class="entry-b"><div class="qa"><h4>What did I work on today?</h4><p>I covered the course introduction and a survey at the beginning of the course to check for prior knowledge. I finished watching the crime for the first episode and started looking at the analysis and strategies to solve the case.</p></div><div class="qa"><h4>What was challenging, and how did I handle it?</h4><p>I am extremely unfamiliar with the topic. At first, when looking at the strategies they use, I could not understand how their methods work and how psychology is embedded in their ways of investigating crime scenes. To overcome this challenge, I read the transcript provided at the side of the video as much as I needed to understand the materials the video is trying to deliver.</p></div><div class="qa"><h4>How focused was I today? (1–4)</h4><p>4, I am focused for the entire session and have already covered episode one and start practice analyzing the crime scenes.</p></div><div class="qa"><h4>What will I do differently or keep doing next session?</h4><p>I will start taking notes while I am watching the videos to keep track of what I learned from each course and what strategies I thought were effective.</p></div></div></article></div></section>
+<section class="sec" id="evidence"><div class="in">
+<div class="sec-h"><span class="tag">Evidence</span><h2>Section heading</h2><p>Graphs and images from my notes. Click one to enlarge it.</p></div>
+<div class="seg" role="group" aria-label="Filter by course"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="c1" aria-pressed="false">Course 1 · Criminal Psychology</button></div>
+<div class="gallery" id="gallery" data-group><figure class="fig" data-r="c1"><button class="ev-img" type="button" data-src="img/fig-01.png" data-cap="Four approaches to profiling"><img src="img/fig-01.png" alt="Four approaches to profiling" loading="lazy"></button><figcaption><span class="no">Fig. 1</span><span class="t">Four approaches to profiling</span><span class="m">Criminal Investigative Analysis · Investigative Psychology · Diagnostic Evaluation · Crime Action Profiling</span></figcaption></figure><figure class="fig" data-r="c1"><button class="ev-img" type="button" data-src="img/fig-02.png" data-cap="Organised vs. disorganised offender"><img src="img/fig-02.png" alt="Organised vs. disorganised offender" loading="lazy"></button><figcaption><span class="no">Fig. 2</span><span class="t">Organised vs. disorganised offender</span><span class="m">Comparison table of offender characteristics</span></figcaption></figure><figure class="fig" data-r="c1"><button class="ev-img" type="button" data-src="img/fig-03.png" data-cap="Criminal Investigative Analysis"><img src="img/fig-03.png" alt="Criminal Investigative Analysis" loading="lazy"></button><figcaption><span class="no">Fig. 3</span><span class="t">Criminal Investigative Analysis</span><span class="m">What → Why → Who</span></figcaption></figure><figure class="fig" data-r="c1"><button class="ev-img" type="button" data-src="img/fig-04.png" data-cap="Investigative Psychology"><img src="img/fig-04.png" alt="Investigative Psychology" loading="lazy"></button><figcaption><span class="no">Fig. 4</span><span class="t">Investigative Psychology</span><span class="m">What → Who</span></figcaption></figure><figure class="fig" data-r="c1"><button class="ev-img" type="button" data-src="img/fig-05.png" data-cap="Number of accurate predictions in the profile"><img src="img/fig-05.png" alt="Number of accurate predictions in the profile" loading="lazy"></button><figcaption><span class="no">Fig. 5</span><span class="t">Number of accurate predictions in the profile</span><span class="m">1990 study · profilers, detectives, psychologists, students · homicide vs. sexual offense</span></figcaption></figure><figure class="fig" data-r="c1"><button class="ev-img" type="button" data-src="img/fig-06.png" data-cap="Performance on multiple choice questions"><img src="img/fig-06.png" alt="Performance on multiple choice questions" loading="lazy"></button><figcaption><span class="no">Fig. 6</span><span class="t">Performance on multiple choice questions</span><span class="m">1990 study · homicide vs. sexual offense</span></figcaption></figure><figure class="fig" data-r="c1"><button class="ev-img" type="button" data-src="img/fig-07.png" data-cap="Offender and victim information options"><img src="img/fig-07.png" alt="Offender and victim information options" loading="lazy"></button><figcaption><span class="no">Fig. 7</span><span class="t">Offender and victim information options</span><span class="m">Options a–d: offender actions, offender behaviour, offender and victim characteristics</span></figcaption></figure><figure class="fig" data-r="c1"><button class="ev-img" type="button" data-src="img/fig-08.png" data-cap="Five investigative psychology themes"><img src="img/fig-08.png" alt="Five investigative psychology themes" loading="lazy"></button><figcaption><span class="no">Fig. 8</span><span class="t">Five investigative psychology themes</span><span class="m">Interpersonal coherence · time and space · forensic awareness · criminal career · criminal characteristics</span></figcaption></figure><figure class="fig" data-r="c1"><button class="ev-img" type="button" data-src="img/fig-09.png" data-cap="Marauder"><img src="img/fig-09.png" alt="Marauder" loading="lazy"></button><figcaption><span class="no">Fig. 9</span><span class="t">Marauder</span><span class="m">Geographic profiling · offences spread around the offender’s home</span></figcaption></figure><figure class="fig" data-r="c1"><button class="ev-img" type="button" data-src="img/fig-10.png" data-cap="Commuter"><img src="img/fig-10.png" alt="Commuter" loading="lazy"></button><figcaption><span class="no">Fig. 10</span><span class="t">Commuter</span><span class="m">Geographic profiling · offender travels to a separate offence area</span></figcaption></figure><figure class="fig" data-r="c1"><button class="ev-img" type="button" data-src="img/fig-11.png" data-cap="Prospective jurors’ estimates vs. actual results"><img src="img/fig-11.png" alt="Prospective jurors’ estimates vs. actual results" loading="lazy"></button><figcaption><span class="no">Fig. 11</span><span class="t">Prospective jurors’ estimates vs. actual results</span><span class="m">Eyewitness memory · percentage of correct identifications, Studies 1–3</span></figcaption></figure></div>
+<h3 class="sub-h" id="notes">Full notes</h3>
+<p class="ni-intro">My complete VLD notes, page by page, grouped by course. Click a page to enlarge it, and use the arrow keys to move between pages.</p>
+<div class="nb-group"><h4>Course 1 · Criminal Psychology <span class="n">15 pages</span></h4><div class="nb-topic"><h5><span>1</span>Criminal profiling methods and the 1990 study</h5><div class="thumbs" data-group><button class="ev-img" type="button" data-src="notes/p-01.jpg" data-cap="Criminal profiling methods and the 1990 study: notes page 1 of 19"><img src="notes/p-01.jpg" alt="Notes page 1 of 19" loading="lazy"></button><button class="ev-img" type="button" data-src="notes/p-02.jpg" data-cap="Criminal profiling methods and the 1990 study: notes page 2 of 19"><img src="notes/p-02.jpg" alt="Notes page 2 of 19" loading="lazy"></button><button class="ev-img" type="button" data-src="notes/p-03.jpg" data-cap="Criminal profiling methods and the 1990 study: notes page 3 of 19"><img src="notes/p-03.jpg" alt="Notes page 3 of 19" loading="lazy"></button><button class="ev-img" type="button" data-src="notes/p-04.jpg" data-cap="Criminal profiling methods and the 1990 study: notes page 4 of 19"><img src="notes/p-04.jpg" alt="Notes page 4 of 19" loading="lazy"></button><button class="ev-img" type="button" data-src="notes/p-05.jpg" data-cap="Criminal profiling methods and the 1990 study: notes page 5 of 19"><img src="notes/p-05.jpg" alt="Notes page 5 of 19" loading="lazy"></button></div></div><div class="nb-topic"><h5><span>2</span>Investigative psychology</h5><div class="thumbs" data-group><button class="ev-img" type="button" data-src="notes/p-06.jpg" data-cap="Investigative psychology: notes page 6 of 19"><img src="notes/p-06.jpg" alt="Notes page 6 of 19" loading="lazy"></button><button class="ev-img" type="button" data-src="notes/p-07.jpg" data-cap="Investigative psychology: notes page 7 of 19"><img src="notes/p-07.jpg" alt="Notes page 7 of 19" loading="lazy"></button><button class="ev-img" type="button" data-src="notes/p-08.jpg" data-cap="Investigative psychology: notes page 8 of 19"><img src="notes/p-08.jpg" alt="Notes page 8 of 19" loading="lazy"></button></div></div><div class="nb-topic"><h5><span>3</span>Geographic profiling</h5><div class="thumbs" data-group><button class="ev-img" type="button" data-src="notes/p-09.jpg" data-cap="Geographic profiling: notes page 9 of 19"><img src="notes/p-09.jpg" alt="Notes page 9 of 19" loading="lazy"></button><button class="ev-img" type="button" data-src="notes/p-10.jpg" data-cap="Geographic profiling: notes page 10 of 19"><img src="notes/p-10.jpg" alt="Notes page 10 of 19" loading="lazy"></button></div></div><div class="nb-topic"><h5><span>4</span>Eyewitness memory</h5><div class="thumbs" data-group><button class="ev-img" type="button" data-src="notes/p-11.jpg" data-cap="Eyewitness memory: notes page 11 of 19"><img src="notes/p-11.jpg" alt="Notes page 11 of 19" loading="lazy"></button><button class="ev-img" type="button" data-src="notes/p-12.jpg" data-cap="Eyewitness memory: notes page 12 of 19"><img src="notes/p-12.jpg" alt="Notes page 12 of 19" loading="lazy"></button><button class="ev-img" type="button" data-src="notes/p-13.jpg" data-cap="Eyewitness memory: notes page 13 of 19"><img src="notes/p-13.jpg" alt="Notes page 13 of 19" loading="lazy"></button><button class="ev-img" type="button" data-src="notes/p-14.jpg" data-cap="Eyewitness memory: notes page 14 of 19"><img src="notes/p-14.jpg" alt="Notes page 14 of 19" loading="lazy"></button><button class="ev-img" type="button" data-src="notes/p-15.jpg" data-cap="Eyewitness memory: notes page 15 of 19"><img src="notes/p-15.jpg" alt="Notes page 15 of 19" loading="lazy"></button></div></div></div><div class="nb-group"><h4>Course 2 · Social Psychology <span class="n">3 pages</span></h4><div class="nb-topic"><h5><span>5</span>Self concept, self identity, and social identity</h5><div class="thumbs" data-group><button class="ev-img" type="button" data-src="notes/p-17.jpg" data-cap="Self concept, self identity, and social identity: notes page 17 of 19"><img src="notes/p-17.jpg" alt="Notes page 17 of 19" loading="lazy"></button></div></div><div class="nb-topic"><h5><span>6</span>Self-esteem, self-efficacy, and locus of control</h5><div class="thumbs" data-group><button class="ev-img" type="button" data-src="notes/p-18.jpg" data-cap="Self-esteem, self-efficacy, and locus of control: notes page 18 of 19"><img src="notes/p-18.jpg" alt="Notes page 18 of 19" loading="lazy"></button></div></div><div class="nb-topic"><h5><span>7</span>Overview of theories of development</h5><div class="thumbs" data-group><button class="ev-img" type="button" data-src="notes/p-19.jpg" data-cap="Overview of theories of development: notes page 19 of 19"><img src="notes/p-19.jpg" alt="Notes page 19 of 19" loading="lazy"></button></div></div></div>
+</div></section>
+<section class="sec" id="sources"><div class="in">
+<div class="sec-h"><span class="tag">Sources</span><h2>Section heading</h2></div>
+<div class="src"><div><h3>List heading</h3><ol><li>Source title. Description. <a href="#sources">link</a></li><li>Source title. Description. <a href="#sources">link</a></li><li>Source title. Description. <a href="#sources">link</a></li></ol></div><div class="ack"><h3>Notes panel heading</h3><p>Acknowledgement paragraph placeholder.</p><p>Acknowledgement paragraph placeholder.</p></div></div>
+</div></section>
+</main>
+<footer><div><span>Lillian Huang · Psychology</span><span>Last updated Date</span></div></footer>
+<dialog id="lb" aria-label="Enlarged image"><figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption><div class="lb-bar"><button type="button" id="lbp">Previous</button><button type="button" id="lbn">Next</button><button type="button" id="lbx">Close</button></div></figure></dialog>
+<script>
+(function(){
+  var lb=document.getElementById('lb'), img=document.getElementById('lbi'), cap=document.getElementById('lbc'),
+      prev=document.getElementById('lbp'), next=document.getElementById('lbn'), list=[], idx=0;
+  function render(){ var b=list[idx]; img.src=b.dataset.src; img.alt=b.dataset.cap||''; cap.textContent=b.dataset.cap||'';
+    prev.disabled=idx===0; next.disabled=idx===list.length-1; }
+  function step(d){ var n=idx+d; if(n>=0&&n<list.length){idx=n; render();} }
+  document.addEventListener('click',function(ev){
+    var b=ev.target.closest('.ev-img[data-src]'); if(!b) return;
+    var scope=b.closest('[data-group]')||document;
+    list=[].slice.call(scope.querySelectorAll('.ev-img[data-src]')).filter(function(x){return !x.closest('[hidden]')});
+    idx=Math.max(0,list.indexOf(b)); render(); if(lb.showModal) lb.showModal();
+  });
+  prev.addEventListener('click',function(){step(-1)}); next.addEventListener('click',function(){step(1)});
+  document.addEventListener('keydown',function(e){ if(!lb.open) return; if(e.key==='ArrowLeft') step(-1); if(e.key==='ArrowRight') step(1); });
+  document.getElementById('lbx').addEventListener('click',function(){lb.close()});
+  lb.addEventListener('click',function(ev){ if(ev.target===lb) lb.close(); });
+  var btns=document.querySelectorAll('.seg button');
+  btns.forEach(function(btn){ btn.addEventListener('click',function(){
+    var f=btn.dataset.f;
+    btns.forEach(function(x){x.setAttribute('aria-pressed',x===btn?'true':'false')});
+    document.querySelectorAll('#gallery .fig').forEach(function(c){ c.hidden=!(f==='all'||c.dataset.r===f); });
+  });});
+  var links=[].slice.call(document.querySelectorAll('.side a[href^="#"]')), map={};
+  links.forEach(function(a){ var t=document.getElementById(a.getAttribute('href').slice(1)); if(t) map[t.id]=a; });
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){
+      links.forEach(function(a){a.removeAttribute('aria-current')}); map[e.target.id].setAttribute('aria-current','true'); } }); },{rootMargin:'-20% 0px -65% 0px'});
+    Object.keys(map).forEach(function(id){ io.observe(document.getElementById(id)); });
+  }
+})();
+</script>
+</body></html>
